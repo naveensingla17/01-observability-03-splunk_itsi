@@ -95,3 +95,38 @@ sudo -u splunk /opt/splunk/bin/splunk list licenses -auth admin
 ```bash
 sudo /opt/splunk/bin/splunk enable boot-start -user splunk
 ```
+
+## Splunk Web URLs
+
+| Instance | URL                        |
+|----------|----------------------------|
+| `cm1`    | http://13.250.37.219:8000  |
+| `idx1`   | http://175.41.184.136:8000 |
+| `idx2`   | http://13.213.37.41:8000   |
+| `sh1`    | http://54.251.141.54:8000  |
+
+## Check splunkd Health from the CLI
+
+**On any node:** queries the local health API and prints each feature's status (`green`, `yellow` or `red`) as an indented tree.
+
+```bash
+curl -sk -u admin:'Chang3MeN0w!' "https://localhost:8089/services/server/health/splunkd/details?output_mode=json" | python3 -c '
+import json, sys
+d = json.load(sys.stdin)["entry"][0]["content"]
+def walk(n, name, depth=0):
+    print("  " * depth + name + ": " + n["health"])
+    for k, v in n.get("features", {}).items():
+        walk(v, k, depth + 1)
+walk(d, "splunkd")
+'
+```
+
+## Check I/O Wait
+
+```bash
+sudo dnf install -y sysstat   # only if iostat isn't installed
+
+iostat -c 5 3
+```
+
+This prints CPU stats 3 times, 5 seconds apart. A consistently high `%iowait` means the disk is a bottleneck.
