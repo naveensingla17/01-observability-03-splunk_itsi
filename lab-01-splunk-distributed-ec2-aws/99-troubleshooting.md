@@ -88,3 +88,16 @@ D29F46D6-7C8F-43B0-A752-379960F5128C
 ```
 
 Then run `show cluster-status` again. Both factors should show as **met**. See step 7 of the [setup guide](01-setup-ec2-instance.md#7-validate-the-cluster).
+
+# Follow below steps if license break between sh1 and cm1
+sudo mkdir -p /root/license-backup
+sudo mv /opt/splunk/etc/licenses/fixed-sourcetype_*/*.lic /root/license-backup/
+ls /root/license-backup
+grep -A3 '^\[license\]' /opt/splunk/etc/system/local/server.conf
+
+If the [license] stanza shows active_group = Enterprise, edit it to active_group = Trial.
+
+## Validate
+sudo grep "DistSearch" /opt/splunk/var/log/splunk/splunkd.log | tail -3 should show only old timestamps.
+Settings → Indexer Clustering on sh1 should show Searchable and Status Up.
+index=_internal | stats count by splunk_server (last 15 minutes) should return idx1 and idx2.

@@ -130,3 +130,11 @@ iostat -c 5 3
 ```
 
 This prints CPU stats 3 times, 5 seconds apart. A consistently high `%iowait` means the disk is a bottleneck.
+
+# Check Index
+sudo -u splunk /opt/splunk/bin/splunk list index -auth admin:'Chang3MeN0w!'
+
+# Apply without re-validation on cm1
+sudo -u splunk /opt/splunk/bin/splunk apply cluster-bundle --skip-validation --answer-yes -auth admin:'Chang3MeN0w!'
+sleep 60
+sudo -u splunk /opt/splunk/bin/splunk show cluster-bundle-status -auth admin:'Chang3MeN0w!' | grep -E 'cluster_status|active_bundle|latest_bundle|restart'

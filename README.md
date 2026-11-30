@@ -22,6 +22,10 @@ Hands-on lab notes for building a distributed Splunk Enterprise environment on A
 2. [Add the Splunk tutorial data](lab-03-apps-and-adds-on/02-add-tutorial-data.md)
 3. [Splunk Add-on for Unix and Linux](lab-03-apps-and-adds-on/03-add-on-for-Unix-Linux.md)
 
+### Lab 4: Splunk Universal Forwarder on EC2
+
+1. [Install the Universal Forwarder on Linux](lab-04-splunkforwarder-ec2/01-splunkforwarder-linux.md)
+
 ## Default Splunk Ports (internal traffic)
 
 | Port | Used for                                                        |
